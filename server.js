@@ -1,27 +1,25 @@
-// server.js
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
 
 const questionRoutes = require('./routes/questions');
+const gameRoutes = require('./routes/games'); // Add this line
 
 const app = express();
 
 // Middleware
-app.use(cors({origin: '*'}));
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 
 // Routes
 app.use('/api/questions', questionRoutes);
+app.use('/api/games', gameRoutes); // Add this line
 
 // Basic route for testing
 app.get('/', (req, res) => {
   res.json({ message: 'Trivia API is running!' });
 });
-
-
-
 
 // Database connection
 const connectDB = async () => {
